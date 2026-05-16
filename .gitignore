@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+data/captures/*
+data/notes/*
+!data/captures/.gitkeep
+!data/notes/.gitkeep
+
+.DS_Store
+Thumbs.db

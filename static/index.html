@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR Glasses Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="brand-row">
+        <div>
+          <p class="eyebrow">LOCAL PROTOTYPE</p>
+          <h1>AR Glasses Control Surface</h1>
+        </div>
+        <div class="status-pill" id="serverStatus">connecting</div>
+      </div>
+
+      <div class="viewport-card">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="analysisCanvas" class="hidden"></canvas>
+        <div class="hud-layer">
+          <div class="hud-top">
+            <div class="hud-chip" id="timeChip">--:--:--</div>
+            <div class="hud-chip" id="brightnessChip">Light --</div>
+            <div class="hud-chip" id="motionChip">Motion --</div>
+          </div>
+          <div class="caption-box" id="captionBox">语音转写待启动</div>
+          <div class="teleprompter-box" id="teleprompterBox">提词器待机</div>
+          <div class="nav-card" id="navCard">
+            <span>导航</span>
+            <strong id="navText">未设置目的地</strong>
+          </div>
+          <div class="translate-card" id="translateCard">
+            <span>短语板</span>
+            <strong id="translateText">你好 / Hello / こんにちは</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-panel">
+      <div class="panel">
+        <h2>Session Controls</h2>
+        <div class="button-row">
+          <button id="startCameraBtn">启动摄像头</button>
+          <button id="toggleMicBtn">启动转写</button>
+          <button id="captureBtn">拍照存档</button>
+        </div>
+        <div class="button-row">
+          <button id="saveNoteBtn">保存笔记</button>
+          <button id="loadFilesBtn">刷新文件列表</button>
+        </div>
+      </div>
+
+      <div class="panel grid-two">
+        <div>
+          <h2>Teleprompter</h2>
+          <textarea id="teleprompterInput" rows="8">欢迎使用本地 AR 眼镜原型。你可以用它做演讲提词、语音记录、第一视角拍照和 HUD 信息叠加。</textarea>
+        </div>
+        <div>
+          <h2>Quick Tools</h2>
+          <label>
+            导航目的地
+            <input id="navInput" type="text" value="实验楼 A 座">
+          </label>
+          <label>
+            翻译短语板
+            <input id="translateInput" type="text" value="请问洗手间在哪里 / Where is the restroom?">
+          </label>
+          <label>
+            笔记标题
+            <input id="noteTitleInput" type="text" value="field-session">
+          </label>
+        </div>
+      </div>
+
+      <div class="panel grid-two">
+        <div>
+          <h2>Live Transcript</h2>
+          <textarea id="transcriptOutput" rows="12" readonly></textarea>
+        </div>
+        <div>
+          <h2>Saved Files</h2>
+          <div class="files-box">
+            <h3>Captures</h3>
+            <ul id="captureList"></ul>
+            <h3>Notes</h3>
+            <ul id="noteList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
